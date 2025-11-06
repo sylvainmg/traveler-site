@@ -46,21 +46,12 @@ function Header() {
                 <ul className="hidden md:flex gap-6 list-none items-center">
                     {Navbar?.isAuthenticated ? (
                         <>
-                           
                             <li>
                                 <Link
                                     to="/"
                                     className="hover:text-purple-600 hover:scale-110 transition-all duration-300"
                                 >
                                     Accueil
-                                </Link>
-                            </li>
-                            <li>
-                                <Link
-                                    to="/home"
-                                    className="hover:text-purple-600 hover:scale-110 transition-all duration-300"
-                                >
-                                    Mon espace
                                 </Link>
                             </li>
                             <li>
@@ -79,7 +70,7 @@ function Header() {
                                     Compagnies aériennes
                                 </Link>
                             </li>
-                          
+
                             <li>
                                 <Link
                                     to="/formulaire"
@@ -90,7 +81,13 @@ function Header() {
                             </li>
                             <li>
                                 <a
-                                    href="#contact"
+                                    onClick={() => {
+                                        document
+                                            .getElementById("contact")
+                                            .scrollIntoView({
+                                                behavior: "smooth",
+                                            });
+                                    }}
                                     className="hover:text-purple-600 hover:scale-110 transition-all duration-300"
                                 >
                                     Contact
@@ -160,7 +157,7 @@ function Header() {
                             >
                                 Compagnies aériennes
                             </Link>
-                           
+
                             <Link
                                 to="/formulaire"
                                 onClick={toggleMenu}
