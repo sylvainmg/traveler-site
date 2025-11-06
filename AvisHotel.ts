@@ -1,0 +1,22 @@
+import url from "./url";
+
+// Pour obtenir l'avis des hôtels
+export default async function AvisHotels(token: string, id: number) {
+    try {
+        const response = await fetch(url + "hotels/rating", {
+            method: "POST",
+            headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json",
+                "ngrok-skip-browser-warning": "69420",
+            },
+            body: JSON.stringify({ id }),
+        });
+        const data = await response.json();
+
+        return data;
+    } catch (err) {
+        console.error(err);
+        return null;
+    }
+}
